@@ -1,5 +1,4 @@
-import * as THREE from "../../node_modules/three/build/three.module.js";
-import { Star } from "./explore/Star.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js";import { Star } from "./explore/Star.js";
 import { CelestialBody } from "./explore/CelestialBody.js";
 import { Planet } from "./explore/Planet.js";
 import { Moon } from "./explore/Moon.js";
