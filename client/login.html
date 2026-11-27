@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Khám Phá Vũ Trụ</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <header>
+        <a href="index.html" class="logo">
+            Khám Phá Vũ Trụ
+        </a>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="explore.html">Khám phá</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">🚀</div>
+
+            <h1>Chào mừng trở lại!</h1>
+
+            <p class="auth-description">
+                Đăng nhập để tiếp tục hành trình khám phá vũ trụ.
+            </p>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="username">Tên đăng nhập hoặc Email</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Nhập tên đăng nhập hoặc email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Nhập mật khẩu"
+                        required
+                    >
+                </div>
+
+                <div class="auth-options">
+                    <label>
+                        <input type="checkbox" id="remember">
+                        Ghi nhớ đăng nhập
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Đăng nhập
+                </button>
+
+                <p id="auth-message"></p>
+
+            </form>
+
+            <div class="auth-switch">
+                Chưa có tài khoản?
+                <a href="register.html">Đăng ký ngay</a>
+            </div>
+
+            <a href="index.html" class="back-home">
+                ← Quay về trang chủ
+            </a>
+
+        </div>
+
+    </main>
+    
+    <script type="module">
+        import AuthManager from "./js/managers/AuthManager.js";
+
+        const loginForm = document.getElementById("login-form");
+        const message = document.getElementById("auth-message");
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            // Kiểm tra dữ liệu nhập
+            const result = AuthManager.validateLogin({
+                username,
+                password
+            });
+
+            message.textContent = result.message;
+            message.style.color = result.success ? "#65e6a5" : "#ff7777";
+
+            if (!result.success) {
+                return;
+            }
+
+            try {
+                // Gửi thông tin đăng nhập đến Server
+                const response = await fetch("http://localhost:3000/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = data.message;
+                    message.style.color = "#ff7777";
+                    return;
+                }
+
+                // Lưu thông tin người dùng
+                localStorage.setItem("currentUser", JSON.stringify(data.user));
+
+                message.textContent = "Đăng nhập thành công!";
+                message.style.color = "#65e6a5";
+
+                // Quay lại trang đã mở đăng nhập
+                const params = new URLSearchParams(window.location.search);
+                const returnTo = params.get("returnTo");
+
+                const allowedPages = ["index.html", "explore.html"];
+
+                const destination = allowedPages.includes(returnTo)
+                    ? returnTo
+                    : "index.html";
+
+                setTimeout(() => {
+                    window.location.href = destination;
+                }, 500);
+
+            } catch (error) {
+                console.error("Lỗi đăng nhập:", error);
+
+                message.textContent = "Không thể kết nối đến máy chủ!";
+                message.style.color = "#ff7777";
+            }
+        });
+    </script>
+
+
+</body>
+</html>

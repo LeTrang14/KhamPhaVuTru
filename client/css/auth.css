@@ -1,0 +1,242 @@
+/* =========================================
+   GIAO DIEN DANG NHAP / DANG KY
+========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(2, 5, 25, 0.78),
+            rgba(2, 5, 25, 0.9)
+        ),
+        url("../assets/anhnen/space-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #ffffff;
+}
+
+/* Thanh dieu huong */
+
+.auth-page header {
+    width: 100%;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.auth-page .logo {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-page nav {
+    display: flex;
+    gap: 25px;
+}
+
+.auth-page nav a {
+    color: #dce5ff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.auth-page nav a:hover {
+    color: #69c9ff;
+}
+
+/* Khu vuc chinh */
+
+.auth-container {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* Khung dang nhap / dang ky */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 35px;
+    background: rgba(10, 17, 48, 0.88);
+    border: 1px solid rgba(115, 174, 255, 0.35);
+    border-radius: 18px;
+    box-shadow: 0 0 35px rgba(37, 118, 255, 0.2);
+    backdrop-filter: blur(15px);
+    text-align: center;
+}
+
+.auth-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.auth-card h1 {
+    font-size: 27px;
+    margin: 0 0 10px;
+    color: #ffffff;
+}
+
+.auth-description {
+    color: #b7c5e7;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Form */
+
+#login-form,
+#register-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #dce7ff;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid rgba(135, 170, 230, 0.3);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(3, 9, 30, 0.85);
+    color: #ffffff;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder {
+    color: #7786a8;
+}
+
+.form-group input:focus {
+    border-color: #55baff;
+    box-shadow: 0 0 10px rgba(85, 186, 255, 0.25);
+}
+
+/* Ghi nho dang nhap */
+
+.auth-options {
+    margin: 5px 0 22px;
+    color: #b7c5e7;
+    font-size: 13px;
+}
+
+.auth-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-options input {
+    accent-color: #4bbdff;
+}
+
+/* Nut dang nhap / dang ky */
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #287bff, #6a55ff);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(65, 125, 255, 0.4);
+}
+
+/* Thong bao */
+
+#auth-message {
+    margin-top: 15px;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Chuyen doi dang nhap / dang ky */
+
+.auth-switch {
+    margin-top: 25px;
+    color: #b7c5e7;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #69c9ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Quay ve trang chu */
+
+.back-home {
+    display: inline-block;
+    margin-top: 23px;
+    color: #91a9d5;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: #69c9ff;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .auth-page header {
+        padding: 15px 5%;
+    }
+
+    .auth-page .logo {
+        font-size: 17px;
+    }
+
+    .auth-page nav {
+        gap: 12px;
+    }
+
+    .auth-page nav a {
+        font-size: 13px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 23px;
+    }
+}

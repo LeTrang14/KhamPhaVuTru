@@ -1,0 +1,53 @@
+
+/* Khu vuc trang chu */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(3, 5, 20, 0.65),
+            rgba(3, 5, 20, 0.12)
+        ),
+        url("../assets/anhnen/nen.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+}
+
+.hero-content p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #c5c5d8;
+    margin-bottom: 35px;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #7654db;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore-btn:hover {
+    background: #987cf5;
+    transform: translateY(-3px);
+}

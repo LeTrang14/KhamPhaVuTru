@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Vũ Trụ</title>
+    <link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+
+
+<script type="module">
+    import AuthManager from "./js/managers/AuthManager.js";
+
+    const navLinks = document.querySelector(".nav-links");
+
+    function updateNavigation() {
+        const currentUser = AuthManager.getCurrentUser();
+
+        // Xóa mục đăng nhập / tài khoản cũ nếu có
+        const oldAuthItem = document.getElementById("auth-nav-item");
+
+        if (oldAuthItem) {
+            oldAuthItem.remove();
+        }
+
+        const authItem = document.createElement("li");
+        authItem.id = "auth-nav-item";
+
+        if (currentUser) {
+            authItem.innerHTML = `
+                <a href="#" id="user-account">
+                    ${currentUser.username}
+                </a>
+                <a href="#" id="logout-button">
+                    Đăng xuất
+                </a>
+            `;
+
+            authItem.querySelector("#user-account").addEventListener("click", function(event) {
+                event.preventDefault();
+            });
+
+            authItem.querySelector("#logout-button").addEventListener("click", function(event) {
+                event.preventDefault();
+
+                AuthManager.logout();
+                updateNavigation();
+            });
+
+        } else {
+            authItem.innerHTML = `
+                <a href="login.html?returnTo=index.html">Đăng nhập</a>
+            `;
+        }
+
+        navLinks.appendChild(authItem);
+    }
+
+    updateNavigation();
+</script>
+
+
+<body>
+
+    <!-- Thanh dieu huong -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="assets/anhnen/logovutru.jpg" alt="Logo Khám phá vũ trụ">
+
+                <div class="logo-text">
+                    <h2>Khám phá vũ trụ</h2>
+                    <p>Khám phá những điều kỳ diệu</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Trang chủ</a></li>
+                <li><a href="explore.html">Khám phá</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Noi dung chinh -->
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>VŨ TRỤ BAO LA</h1>
+
+                    <p>
+                        Hàng tỷ thiên hà, hàng nghìn ngôi sao, <br>
+                        và vô số điều kỳ diệu đang chờ bạn khám phá.
+                    </p>
+
+                <a href="explore.html" class="explore-btn">
+                    HỆ MẶT TRỜI
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm kiếm - Khám Phá Vũ Trụ</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+
+<body>
+
+    <!-- Thanh dieu huong -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="assets/anhnen/logovutru.jpg" alt="Logo Khám phá vũ trụ">
+
+                <div class="logo-text">
+                    <h2>Khám phá vũ trụ</h2>
+                    <p>Khám phá những điều kỳ diệu</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="explore.html">Khám phá</a></li>
+                <li><a href="search.html" class="active">Tìm kiếm</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Noi dung tim kiem -->
+    <main class="search-page">
+
+        <section class="search-content">
+
+            <h1>KHÁM PHÁ VŨ TRỤ</h1>
+
+            <p class="search-description">
+                Tìm kiếm thông tin về các hành tinh,
+                ngôi sao và những thiên thể trong vũ trụ.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Nhập tên hành tinh hoặc thiên thể..."
+                    autocomplete="off"
+                >
+
+                <button id="search-button">
+                    Tìm kiếm
+                </button>
+            </div>
+
+            <div class="search-suggestions">
+                <span>Gợi ý:</span>
+                <button class="suggestion-btn" data-search="Trái Đất">Trái Đất</button>
+                <button class="suggestion-btn" data-search="Sao Hỏa">Sao Hỏa</button>
+                <button class="suggestion-btn" data-search="Sao Mộc">Sao Mộc</button>
+                <button class="suggestion-btn" data-search="Mặt Trăng">Mặt Trăng</button>
+            </div>
+
+            <div id="search-results" class="search-results"></div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

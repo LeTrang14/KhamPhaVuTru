@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám phá vũ trụ</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/explore.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+
+<body>
+
+    <!-- Thanh điều hướng -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="assets/anhnen/logovutru.jpg" alt="Logo Khám phá vũ trụ">
+
+                <div class="logo-text">
+                    <h2>Khám phá vũ trụ</h2>
+                    <p>Khám phá những điều kỳ diệu</p>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="explore.html" class="active">Khám phá</a></li>
+                <li>
+                    <button id="search-toggle" type="button">
+                        Tìm kiếm
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Khu vực tìm kiếm -->
+    <div id="search-container" class="search-container">
+        <div class="search-box">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Tìm kiếm trong vũ trụ..."
+                autocomplete="off"
+            >
+
+            <button id="search-close" type="button"></button>
+        </div>
+
+        <div id="search-results"></div>
+    </div>
+
+    <!-- Nội dung chính -->
+    <main>
+
+        <!-- Điều khiển tốc độ -->
+        <div id="speed-control">
+            <button class="speed-btn active" data-speed="1">
+                Thực tế 1:1
+            </button>
+
+            <button class="speed-btn" data-speed="3600">
+                1 giờ/giây
+            </button>
+
+            <button class="speed-btn" data-speed="86400">
+                1 ngày/giây
+            </button>
+
+            <button class="speed-btn" data-speed="864000">
+                10 ngày/giây
+            </button>
+
+            <button class="speed-btn stop-btn" data-speed="0">
+                <span>Ⅱ</span> Dừng
+            </button>
+        </div>
+
+        <!-- Hệ Mặt Trời 3D -->
+        <div id="solar-system"></div>
+
+        <!-- Giao diện xem chi tiết hành tinh -->
+        <div id="detail-overlay">
+
+            <!-- Bảng thông tin bên trái -->
+            <div id="detail-panel">
+
+                <div class="detail-panel-content">
+
+                    <p class="detail-label">KHÁM PHÁ HÀNH TINH</p>
+
+                    <h1 id="detail-name">SAO THỔ</h1>
+
+                    <p id="detail-type" class="detail-type">
+                        Hành tinh thứ sáu
+                    </p>
+
+                    <div class="detail-line"></div>
+
+                    <h3>Giới thiệu</h3>
+
+                    <p id="detail-description" class="detail-description">
+                        Thông tin về hành tinh.
+                    </p>
+
+                    <div class="detail-line"></div>
+
+                    <h3>Thông tin cơ bản</h3>
+
+                    <div class="detail-info-item">
+                        <span>Khoảng cách đến Mặt Trời</span>
+                        <strong id="detail-distance">---</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Đường kính</span>
+                        <strong id="detail-diameter">---</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Chu kỳ quỹ đạo</span>
+                        <strong id="detail-period">---</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Nhiệt độ</span>
+                        <strong id="detail-temperature">---</strong>
+                    </div>
+
+                    <div class="detail-line"></div>
+
+                    <h3>Điều thú vị</h3>
+
+                    <p id="detail-fact" class="detail-description">
+                        ---
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Khu vực hiển thị hành tinh bên phải -->
+            <div id="detail-space">
+
+                <button id="prev-planet" class="planet-arrow" aria-label="Hành tinh trước">
+                    &#10094;
+                </button>
+
+                <div id="detail-planet-view"></div>
+
+                <button id="next-planet" class="planet-arrow" aria-label="Hành tinh tiếp theo">
+                    &#10095;
+                </button>
+
+                <div id="detail-hint">
+                    Nhấp vào khoảng không bên ngoài để quay lại
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Nút mở Chat AI -->
+    <button id="chat-toggle" type="button">
+        Chat AI
+    </button>
+
+    <!-- Khung Chat AI -->
+    <div id="chat-container">
+
+        <!-- Tiêu đề Chat -->
+        <div id="chat-header">
+
+            <div>
+                <h3>Trợ lý vũ trụ</h3>
+                <p>Hỏi đáp cùng AI</p>
+            </div>
+
+            <button id="chat-close" type="button" aria-label="Đóng chat">
+                ×
+            </button>
+
+        </div>
+
+        <!-- Nội dung tin nhắn -->
+        <div id="chat-messages">
+
+            <div class="bot-message">
+                Xin chào! Mình là trợ lý vũ trụ.
+
+                Mình có thể giúp bạn tìm hiểu về:
+                - Hệ Mặt Trời
+                - Các hành tinh
+                - Ngôi sao và thiên hà
+                - Hố đen
+                - Những hiện tượng trong vũ trụ
+
+                Bạn muốn khám phá điều gì?
+            </div>
+
+        </div>
+
+        <!-- Form nhập câu hỏi -->
+        <form id="chat-form">
+
+            <input
+                type="text"
+                id="chat-input"
+                placeholder="Nhập câu hỏi về vũ trụ..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="chat-send">
+                Gửi
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Quản lý đăng nhập -->
+    <script type="module">
+        import AuthManager from "./js/managers/AuthManager.js";
+
+        const navLinks = document.querySelector(".nav-links");
+
+        function updateNavigation() {
+            const currentUser = AuthManager.getCurrentUser();
+
+            const oldAuthItem = document.getElementById("auth-nav-item");
+
+            if (oldAuthItem) {
+                oldAuthItem.remove();
+            }
+
+            const authItem = document.createElement("li");
+            authItem.id = "auth-nav-item";
+
+            if (currentUser) {
+                authItem.innerHTML = `
+                    <a href="#" id="user-account">
+                        ${currentUser.username}
+                    </a>
+                    <a href="#" id="logout-button">
+                        Đăng xuất
+                    </a>
+                `;
+
+                authItem.querySelector("#user-account").addEventListener("click", function(event) {
+                    event.preventDefault();
+                });
+
+                authItem.querySelector("#logout-button").addEventListener("click", function(event) {
+                    event.preventDefault();
+
+                    AuthManager.logout();
+                    updateNavigation();
+                });
+
+            } else {
+                authItem.innerHTML = `
+                    <a href="login.html?returnTo=explore.html">Đăng nhập</a>
+                `;
+            }
+
+            navLinks.appendChild(authItem);
+        }
+
+        updateNavigation();
+    </script>
+
+    <!-- Các chức năng hiện có -->
+    <script type="module" src="js/solarSystem.js"></script>
+    <script type="module" src="js/search/search.js"></script>
+    <script type="module" src="js/chatbot/AIChatbot.js"></script>
+
+</body>
+</html>
