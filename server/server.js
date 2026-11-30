@@ -11,6 +11,12 @@ app.use(express.json());
 // Kết nối các API tài khoản
 const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
+const celestialRoutes = require("./routes/celestialRoutes");
+app.use("/api/celestial-bodies", celestialRoutes);
+const knowledgeRoutes = require("./routes/knowledgeRoutes");
+app.use("/api/knowledge", knowledgeRoutes);
+const chatRoutes = require("./routes/chatRoutes");
+app.use("/api/chat", chatRoutes);
 
 // Trang kiểm tra Server
 app.get("/", (req, res) => {

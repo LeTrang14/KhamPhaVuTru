@@ -142,127 +142,113 @@ planetData.forEach((data) => {
 
 });
 
-
-
-
-
 // ======================================
 // 10. THONG TIN CHI TIET CAC HANH TINH
 // ======================================
 
-const planetInformation = {
 
-    "Mat Troi": {
-        name: "MẶT TRỜI",
-        type: "Ngôi sao ở trung tâm hệ Mặt Trời",
-        description: "Mặt Trời là ngôi sao nằm ở trung tâm hệ Mặt Trời. Đây là nguồn cung cấp ánh sáng và năng lượng chủ yếu cho các hành tinh.",
-        distance: "Trung tâm hệ Mặt Trời",
-        diameter: "Khoảng 1,39 triệu km",
-        period: "Khoảng 225–250 triệu năm quanh Ngân Hà",
-        temperature: "Khoảng 5.500°C ở bề mặt",
-        fact: "Ánh sáng từ Mặt Trời mất khoảng 8 phút 20 giây để đến Trái Đất."
-    },
+const API_CELESTIAL_URL = "http://localhost:3000/api/celestial-bodies";
 
-    "Sao Thuy": {
-        name: "SAO THỦY",
-        type: "Hành tinh thứ nhất tính từ Mặt Trời",
-        description: "Sao Thủy là hành tinh nhỏ nhất trong hệ Mặt Trời và nằm gần Mặt Trời nhất. Bề mặt của nó có nhiều miệng hố va chạm.",
-        distance: "57,9 triệu km",
-        diameter: "4.879 km",
-        period: "88 ngày",
-        temperature: "Khoảng -180°C đến 430°C",
-        fact: "Sao Thủy không có vệ tinh tự nhiên và có sự chênh lệch nhiệt độ ngày đêm rất lớn."
-    },
+// Chuyen ten ve dang khong dau de doi chieu
+function normalizeName(name) {
+    return name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .trim();
+}
 
-    "Sao Kim": {
-        name: "SAO KIM",
-        type: "Hành tinh thứ hai tính từ Mặt Trời",
-        description: "Sao Kim có kích thước gần giống Trái Đất. Bầu khí quyển dày đặc khiến hành tinh này có nhiệt độ bề mặt rất cao.",
-        distance: "108,2 triệu km",
-        diameter: "12.104 km",
-        period: "225 ngày",
-        temperature: "Khoảng 465°C",
-        fact: "Sao Kim là hành tinh nóng nhất trong hệ Mặt Trời."
-    },
+// Luu tru du lieu lay tu MySQL
+const celestialDataPromise = fetch(API_CELESTIAL_URL)
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Khong the lay du lieu tu API");
+        }
 
-    "Trai Dat": {
-        name: "TRÁI ĐẤT",
-        type: "Hành tinh thứ ba tính từ Mặt Trời",
-        description: "Trái Đất là hành tinh chúng ta đang sinh sống. Đây là nơi duy nhất hiện nay được biết đến có sự sống và có lượng nước lỏng phong phú trên bề mặt.",
-        distance: "149,6 triệu km",
-        diameter: "12.742 km",
-        period: "365,25 ngày",
-        temperature: "Trung bình khoảng 15°C",
-        fact: "Khoảng 71% bề mặt Trái Đất được bao phủ bởi nước."
-    },
+        return response.json();
+    })
+    .then((data) => {
+        return new Map(
+            data.map((body) => [
+                normalizeName(body.name_vi),
+                body
+            ])
+        );
+    });
 
-    "Sao Hoa": {
-        name: "SAO HỎA",
-        type: "Hành tinh thứ tư tính từ Mặt Trời",
-        description: "Sao Hỏa có bề mặt màu đỏ đặc trưng do các khoáng chất chứa sắt bị oxy hóa. Đây cũng là một trong những mục tiêu nghiên cứu quan trọng trong việc tìm kiếm dấu hiệu sự sống ngoài Trái Đất.",
-        distance: "227,9 triệu km",
-        diameter: "6.779 km",
-        period: "687 ngày",
-        temperature: "Trung bình khoảng -65°C",
-        fact: "Sao Hỏa có ngọn núi lửa Olympus Mons, một trong những núi lửa lớn nhất được biết đến trong hệ Mặt Trời."
-    },
-
-    "Sao Moc": {
-        name: "SAO MỘC",
-        type: "Hành tinh thứ năm tính từ Mặt Trời",
-        description: "Sao Mộc là hành tinh lớn nhất trong hệ Mặt Trời. Đây là một hành tinh khí khổng lồ với những dải mây đặc trưng.",
-        distance: "778,6 triệu km",
-        diameter: "139.820 km",
-        period: "Khoảng 11,86 năm",
-        temperature: "Khoảng -110°C ở tầng mây",
-        fact: "Vết Đỏ Lớn của Sao Mộc là một cơn bão khổng lồ đã tồn tại trong thời gian rất dài."
-    },
-
-    "Sao Tho": {
-        name: "SAO THỔ",
-        type: "Hành tinh thứ sáu tính từ Mặt Trời",
-        description: "Sao Thổ là hành tinh khí khổng lồ nổi bật với hệ thống vành đai rộng lớn được tạo thành chủ yếu từ băng, đá và bụi.",
-        distance: "1,43 tỷ km",
-        diameter: "116.460 km",
-        period: "Khoảng 29,4 năm",
-        temperature: "Khoảng -140°C ở tầng mây",
-        fact: "Sao Thổ có mật độ trung bình thấp hơn nước."
-    },
-
-    "Sao Thien Vuong": {
-        name: "SAO THIÊN VƯƠNG",
-        type: "Hành tinh thứ bảy tính từ Mặt Trời",
-        description: "Sao Thiên Vương là một hành tinh băng khổng lồ có màu xanh nhạt. Hành tinh này có trục quay nghiêng rất lớn so với mặt phẳng quỹ đạo.",
-        distance: "2,87 tỷ km",
-        diameter: "50.724 km",
-        period: "Khoảng 84 năm",
-        temperature: "Khoảng -195°C",
-        fact: "Sao Thiên Vương gần như quay nghiêng trên một bên khi chuyển động quanh Mặt Trời."
-    },
-
-    "Sao Hai Vuong": {
-        name: "SAO HẢI VƯƠNG",
-        type: "Hành tinh thứ tám tính từ Mặt Trời",
-        description: "Sao Hải Vương là hành tinh xa Mặt Trời nhất trong tám hành tinh. Nó có màu xanh lam và thường xuất hiện những cơn gió rất mạnh.",
-        distance: "4,5 tỷ km",
-        diameter: "49.244 km",
-        period: "Khoảng 165 năm",
-        temperature: "Khoảng -200°C",
-        fact: "Sao Hải Vương được phát hiện nhờ các tính toán toán học trước khi được quan sát trực tiếp."
-    },
-
-    "Mat Trang": {
-        name: "MẶT TRĂNG",
-        type: "Vệ tinh tự nhiên của Trái Đất",
-        description: "Mặt Trăng là vệ tinh tự nhiên duy nhất của Trái Đất. Bề mặt của nó có nhiều miệng hố được hình thành do va chạm với các thiên thể.",
-        distance: "Khoảng 384.400 km từ Trái Đất",
-        diameter: "3.475 km",
-        period: "Khoảng 27,3 ngày quanh Trái Đất",
-        temperature: "Khoảng -173°C đến 127°C",
-        fact: "Mặt Trăng luôn hướng gần như cùng một mặt về phía Trái Đất."
+// Dinh dang so theo kieu Viet Nam
+function formatNumber(value) {
+    if (value === null || value === undefined) {
+        return "Chưa có dữ liệu";
     }
 
-};
+    return Number(value).toLocaleString("vi-VN", {
+        maximumFractionDigits: 2
+    });
+}
+
+// Dinh dang khoang cach
+function formatDistance(value) {
+    if (value === null || value === undefined) {
+        return "Chưa có dữ liệu";
+    }
+
+    const distance = Number(value);
+
+    if (distance >= 1000000000) {
+        return `${(distance / 1000000000).toLocaleString("vi-VN", {
+            maximumFractionDigits: 2
+        })} tỷ km`;
+    }
+
+    if (distance >= 1000000) {
+        return `${(distance / 1000000).toLocaleString("vi-VN", {
+            maximumFractionDigits: 2
+        })} triệu km`;
+    }
+
+    return `${formatNumber(distance)} km`;
+}
+
+// Dinh dang chu ky quy dao
+function formatPeriod(days) {
+    if (days === null || days === undefined) {
+        return "Chưa có dữ liệu";
+    }
+
+    return `${formatNumber(days)} ngày`;
+}
+
+// Lay ten loai thien the
+function getCelestialType(body) {
+    if (body.body_type === "star") {
+        return "Ngôi sao ở trung tâm Hệ Mặt Trời";
+    }
+
+    if (body.body_type === "moon") {
+        return "Vệ tinh tự nhiên của Trái Đất";
+    }
+
+    const planetOrder = {
+        Mercury: 1,
+        Venus: 2,
+        Earth: 3,
+        Mars: 4,
+        Jupiter: 5,
+        Saturn: 6,
+        Uranus: 7,
+        Neptune: 8
+    };
+
+    const order = planetOrder[body.name_en];
+
+    return order
+        ? `Hành tinh thứ ${order} tính từ Mặt Trời`
+        : "Hành tinh";
+}
+
 
 
 // ======================================
@@ -354,24 +340,54 @@ const nextButton = document.getElementById("next-planet");
 // 13. CAP NHAT BANG THONG TIN
 // ======================================
 
-function updateDetailInfo(data) {
 
-    const info = planetInformation[data.name];
+async function updateDetailInfo(data) {
+    try {
+        const celestialBodies = await celestialDataPromise;
 
-    if (!info) return;
+        const info = celestialBodies.get(
+            normalizeName(data.name)
+        );
 
-    detailName.textContent = info.name;
-    detailType.textContent = info.type;
+        if (!info) {
+            console.error("Khong tim thay du lieu:", data.name);
+            return;
+        }
 
-    detailDescription.textContent = info.description;
+        const properties = info.physical_properties || {};
 
-    detailDistance.textContent = info.distance;
-    detailDiameter.textContent = info.diameter;
-    detailPeriod.textContent = info.period;
-    detailTemperature.textContent = info.temperature;
+        detailName.textContent = info.name_vi.toUpperCase();
+        detailType.textContent = getCelestialType(info);
+        detailDescription.textContent = info.description || "Chưa có mô tả";
 
-    detailFact.textContent = info.fact;
+        detailDistance.textContent =
+            properties.distance_display ||
+            formatDistance(info.average_distance_km);
+
+        detailDiameter.textContent =
+            info.diameter_km !== null
+                ? `${formatNumber(info.diameter_km)} km`
+                : "Chưa có dữ liệu";
+
+        detailPeriod.textContent =
+            properties.period_display ||
+            formatPeriod(info.orbital_period_days);
+
+        detailTemperature.textContent =
+            properties.temperature_display ||
+            (info.average_temperature_c !== null
+                ? `${formatNumber(info.average_temperature_c)}°C`
+                : "Chưa có dữ liệu");
+
+        detailFact.textContent =
+            properties.fact || "Chưa có thông tin thú vị";
+
+    } catch (error) {
+        console.error("Loi cap nhat thong tin:", error);
+        detailDescription.textContent = "Không thể tải thông tin thiên thể.";
+    }
 }
+
 
 
 // ======================================
