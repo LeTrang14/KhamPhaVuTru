@@ -1,5 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const db = require("../database/db");
 
 const router = express.Router();
@@ -56,11 +57,12 @@ router.post("/register", async (req, res) => {
 });
 
 // API đăng nhập tài khoản
+
+// API đăng nhập tài khoản
 router.post("/login", async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        // Kiểm tra dữ liệu
         if (!username || !password) {
             return res.status(400).json({
                 success: false,
@@ -68,9 +70,10 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        // Tìm tài khoản bằng username hoặc email
         const [users] = await db.promise().query(
-            "SELECT id, fullname, username, email, password FROM users WHERE username = ? OR email = ?",
+            `SELECT id, fullname, username, email, password
+             FROM users
+             WHERE username = ? OR email = ?`,
             [username, username]
         );
 
@@ -83,7 +86,6 @@ router.post("/login", async (req, res) => {
 
         const user = users[0];
 
-        // Kiểm tra mật khẩu
         const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
@@ -93,9 +95,22 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        // Tạo JWT cho người dùng
+        const token = jwt.sign(
+            {
+                id: user.id,
+                username: user.username
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "7d"
+            }
+        );
+
         return res.status(200).json({
             success: true,
             message: "Đăng nhập thành công!",
+            token: token,
             user: {
                 id: user.id,
                 fullname: user.fullname,

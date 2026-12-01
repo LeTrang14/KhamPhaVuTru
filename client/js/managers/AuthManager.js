@@ -85,23 +85,29 @@ class AuthManager {
             message: "Thông tin hợp lệ!"
         };
     }
-        // Lấy thông tin người dùng đang đăng nhập
+    // Lấy thông tin người dùng đang đăng nhập
     static getCurrentUser() {
         const user = localStorage.getItem("currentUser");
-
         return user ? JSON.parse(user) : null;
+    }
+
+    // Lấy JWT
+    static getToken() {
+        return localStorage.getItem("token");
     }
 
     // Kiểm tra trạng thái đăng nhập
     static isLoggedIn() {
-        return this.getCurrentUser() !== null;
+        return this.getCurrentUser() !== null && this.getToken() !== null;
     }
 
     // Đăng xuất
     static logout() {
         localStorage.removeItem("currentUser");
+        localStorage.removeItem("token");
     }
 
 }
 
 export default AuthManager;
+

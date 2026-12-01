@@ -132,8 +132,9 @@
                     return;
                 }
 
-                // Lưu thông tin người dùng
+                // Lưu thông tin người dùng và JWT
                 localStorage.setItem("currentUser", JSON.stringify(data.user));
+                localStorage.setItem("token", data.token);
 
                 message.textContent = "Đăng nhập thành công!";
                 message.style.color = "#65e6a5";

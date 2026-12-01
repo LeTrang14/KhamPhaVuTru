@@ -170,6 +170,7 @@
         Chat AI
     </button>
 
+    
     <!-- Khung Chat AI -->
     <div id="chat-container">
 
@@ -187,42 +188,68 @@
 
         </div>
 
-        <!-- Nội dung tin nhắn -->
-        <div id="chat-messages">
+        <!-- Nội dung chính: Lịch sử + Khung trò chuyện -->
+        <div id="chat-content">
 
-            <div class="bot-message">
-                Xin chào! Mình là trợ lý vũ trụ.
+            <!-- Thanh lịch sử bên trái -->
+            <aside id="chat-sidebar">
 
-                Mình có thể giúp bạn tìm hiểu về:
-                - Hệ Mặt Trời
-                - Các hành tinh
-                - Ngôi sao và thiên hà
-                - Hố đen
-                - Những hiện tượng trong vũ trụ
+                <button id="new-chat-button" type="button">
+                    <span>＋</span>
+                    Cuộc trò chuyện mới
+                </button>
 
-                Bạn muốn khám phá điều gì?
+                <div class="history-heading">
+                    LỊCH SỬ TRÒ CHUYỆN
+                </div>
+
+                <!-- Danh sách lịch sử sẽ được JavaScript thêm vào -->
+                <div id="chat-history-list">
+
+                    <p class="history-empty">
+                        Đang tải lịch sử...
+                    </p>
+
+                </div>
+
+            </aside>
+
+            <!-- Khu vực trò chuyện bên phải -->
+            <div id="chat-main">
+
+                <!-- Nội dung tin nhắn -->
+                <div id="chat-messages">
+
+                    <div class="bot-message">
+                        Xin chào! Mình là trợ lý vũ trụ.
+                        Bạn muốn khám phá điều gì?
+                    </div>
+
+                </div>
+
+                <!-- Form nhập câu hỏi -->
+                <form id="chat-form">
+
+                    <input
+                        type="text"
+                        id="chat-input"
+                        placeholder="Nhập câu hỏi về vũ trụ..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="chat-send">
+                        Gửi
+                    </button>
+
+                </form>
+
             </div>
 
         </div>
 
-        <!-- Form nhập câu hỏi -->
-        <form id="chat-form">
-
-            <input
-                type="text"
-                id="chat-input"
-                placeholder="Nhập câu hỏi về vũ trụ..."
-                autocomplete="off"
-                required
-            >
-
-            <button type="submit" id="chat-send">
-                Gửi
-            </button>
-
-        </form>
-
     </div>
+
 
     <!-- Quản lý đăng nhập -->
     <script type="module">
